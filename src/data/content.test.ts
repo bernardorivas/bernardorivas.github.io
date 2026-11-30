@@ -14,11 +14,12 @@ describe("publications", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
   it("groups public papers by year and leaves unfinished work undated", () => {
-    expect(researchPublicationGroups.map(group => group.title)).toEqual(["2026", "2024", "Pending", "In preparation"]);
+    expect(researchPublicationGroups.map(group => group.title)).toEqual(["2026", "2024", "In preparation"]);
     for (const group of researchPublicationGroups.filter(group => /^\d{4}$/.test(group.title))) {
       for (const entry of group.publications) expect(entry.year).toBe(group.title);
     }
     expect(researchPublicationGroups[0].publications.map(entry => entry.id)).toEqual([
+      "submitted-equivariant",
       "prep-attractor",
       "prep-latent",
       "pub-learned",
@@ -26,13 +27,15 @@ describe("publications", () => {
       "pub-boolean",
     ]);
     expect(researchPublicationGroups[1].publications.map(entry => entry.id)).toEqual(["pub-global"]);
-    const [pending] = researchPublicationGroups[2].publications;
-    expect(pending).toEqual({
+    expect(researchPublicationGroups[0].publications[0]).toEqual({
       id: "submitted-equivariant",
       title: "An Equivariant Approach to Topological Dynamics",
+      url: "https://arxiv.org/abs/2611.37198",
       authors: "B. Rivas, K. Iwasaki, R. Vasudevan",
+      year: "2026",
+      arxivId: "2611.37198",
     });
-    expect(researchPublicationGroups[3].publications.every(entry => entry.year === undefined)).toBe(true);
+    expect(researchPublicationGroups[2].publications.every(entry => entry.year === undefined)).toBe(true);
   });
   it("renders the Research entries under their configured year or status", () => {
     const markup = renderToStaticMarkup(createElement(Research));
@@ -42,14 +45,14 @@ describe("publications", () => {
       group.publications.map((entry, index) => [entry.id, index === 0 ? group.title : ""]),
     ));
 
-    const pending = articles.find(([, id]) => id === "submitted-equivariant")?.[2];
-    expect(pending).toContain('<h3 class="title" id="submitted-equivariant">An Equivariant Approach to Topological Dynamics</h3>');
-    expect(pending).toContain('<span class="author-self">B. Rivas</span>, K. Iwasaki, R. Vasudevan');
-    expect(pending).not.toContain("href=");
+    const equivariant = articles.find(([, id]) => id === "submitted-equivariant")?.[2];
+    expect(equivariant).toContain('<h3 class="title" id="submitted-equivariant"><a href="https://arxiv.org/abs/2611.37198">An Equivariant Approach to Topological Dynamics</a></h3>');
+    expect(equivariant).toContain('<span class="author-self">B. Rivas</span>, K. Iwasaki, R. Vasudevan');
+    expect(equivariant).toContain('<a href="https://arxiv.org/abs/2611.37198">arXiv:2611.37198</a>');
   });
   it("keeps arXiv ids verbatim (including future-dated ones)", () => {
     const ids = researchPublications.map(e => e.arxivId).filter(Boolean);
-    expect(ids.sort()).toEqual(["2412.11078", "2606.14925", "2606.18501", "2609.01509", "2610.15123"]);
+    expect(ids.sort()).toEqual(["2412.11078", "2606.14925", "2606.18501", "2609.01509", "2610.15123", "2611.37198"]);
   });
   it("links the published L4DC paper to its PMLR record, not to arXiv", () => {
     const learned = researchPublications.find(e => e.id === "pub-learned")!;
@@ -81,7 +84,7 @@ describe("publications", () => {
     }
   });
   it("shows 3 recent papers on the landing page, each linking to the paper", () => {
-    expect(recentPublications.map(e => e.id)).toEqual(["prep-attractor", "prep-latent", "pub-learned"]);
+    expect(recentPublications.map(e => e.id)).toEqual(["submitted-equivariant", "prep-attractor", "prep-latent"]);
     for (const e of recentPublications) expect(e.url).toBeTruthy();
   });
 });

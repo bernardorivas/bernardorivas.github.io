@@ -26,10 +26,13 @@ const pubLearned: Publication = {
   ],
 };
 
-const submittedEquivariant: Publication = {
+const pubEquivariant: Publication = {
   id: "submitted-equivariant",
   title: "An Equivariant Approach to Topological Dynamics",
+  url: "https://arxiv.org/abs/2611.37198",
   authors: "B. Rivas, K. Iwasaki, R. Vasudevan",
+  year: "2026",
+  arxivId: "2611.37198",
 };
 
 const prepCycling: Publication = {
@@ -109,17 +112,12 @@ export const researchPublicationGroups: { id: string; title: string; publication
   {
     id: "research-2026",
     title: "2026",
-    publications: [pubAttractor, pubLatent, pubLearned, pubHybrid, pubBoolean],
+    publications: [pubEquivariant, pubAttractor, pubLatent, pubLearned, pubHybrid, pubBoolean],
   },
   {
     id: "research-2024",
     title: "2024",
     publications: [pubGlobal],
-  },
-  {
-    id: "research-pending",
-    title: "Pending",
-    publications: [submittedEquivariant],
   },
   {
     id: "research-in-preparation",
@@ -132,5 +130,8 @@ export const researchPublications: Publication[] = researchPublicationGroups.fla
   (group) => group.publications,
 );
 
-// The three most recent papers, shown on the landing page.
-export const recentPublications: Publication[] = [pubAttractor, pubLatent, pubLearned];
+// The three most recent dated papers, shown on the landing page. The order is
+// the Research order, so a new paper placed first in its year appears here.
+export const recentPublications: Publication[] = researchPublications
+  .filter((entry) => entry.year !== undefined)
+  .slice(0, 3);
