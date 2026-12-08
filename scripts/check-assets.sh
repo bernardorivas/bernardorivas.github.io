@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-expected_public_files=$'public/CNAME\npublic/assets/profile.jpg\npublic/cv/index.html\npublic/favicon.png\npublic/files/cv.pdf\npublic/og-name-role.jpg\npublic/research.html\npublic/software.html\npublic/talks.html\npublic/teaching.html'
+expected_public_files=$'public/CNAME\npublic/assets/profile-280.jpg\npublic/assets/profile.jpg\npublic/cv/index.html\npublic/favicon.png\npublic/files/cv.pdf\npublic/og-name-role.jpg\npublic/research.html\npublic/software.html\npublic/talks.html\npublic/teaching.html'
 actual_public_files=$(find public -type f -print | LC_ALL=C sort)
 if [ "$actual_public_files" != "$expected_public_files" ]; then
   echo "Unexpected public files"

@@ -3,8 +3,10 @@ import { profile } from "@/data/profile";
 
 describe("profile", () => {
   it("has the site-authoritative email and links", () => {
-    expect(profile.email).toBe("bernardo.dopradorivas@utoledo.edu");
+    expect(profile.email).toBe("math@bernardorivas.com");
     expect(profile.links.map(l => l.label)).toEqual(["Email", "Google Scholar", "GitHub", "LinkedIn"]);
+    expect(profile.links[0].href).toBe(`mailto:${profile.email}`);
+    expect(profile.jsonLd.email).toBe(`mailto:${profile.email}`);
     expect(profile.jsonLd.knowsAbout).toHaveLength(8);
   });
   it("keeps ORCID machine-readable even though it is not in the icon row", () => {

@@ -31,7 +31,17 @@ export default function PublicationEntry({
         {entry.venue && <p className="venue">{entry.venue}</p>}
         {links.length > 0 && (
           <div className="links">
-            {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+            {/* "code" or "paper" alone does not say which paper, so screen
+                readers also hear the title; the arXiv id is specific already. */}
+            {links.map(l => (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-label={l.label.startsWith("arXiv:") ? undefined : `${l.label}: ${entry.title}`}
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
         )}
       </div>

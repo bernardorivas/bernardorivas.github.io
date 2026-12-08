@@ -4,14 +4,14 @@ export const profile = {
   name: "Bernardo Rivas",
   role: "Postdoctoral Fellow in Mathematics",
   affiliation: "University of Toledo",
-  email: "bernardo.dopradorivas@utoledo.edu",
+  email: "math@bernardorivas.com",
   // Rendered as a four-icon row the width of the portrait, under it. CV is not
   // here — it has its own slot in the nav on every page. ORCID is not here
   // either: it stays in the JSON-LD `sameAs` below, where it does its actual
   // work (machine-readable identity for funders, journals, and search),
   // without taking a slot in a row people click.
   links: [
-    { label: "Email", href: "mailto:bernardo.dopradorivas@utoledo.edu", icon: "mail" },
+    { label: "Email", href: "mailto:math@bernardorivas.com", icon: "mail" },
     { label: "Google Scholar", href: "https://scholar.google.com/citations?user=qN522F4AAAAJ", icon: "scholar" },
     { label: "GitHub", href: "https://github.com/bernardorivas", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/bernardorivas-math", icon: "linkedin" },
@@ -24,7 +24,7 @@ export const profile = {
     url: "https://bernardorivas.com/",
     image: "https://bernardorivas.com/assets/profile.jpg",
     jobTitle: "Postdoctoral Fellow in Mathematics",
-    email: "mailto:bernardo.dopradorivas@utoledo.edu",
+    email: "mailto:math@bernardorivas.com",
     affiliation: {
       "@type": "CollegeOrUniversity",
       name: "University of Toledo",

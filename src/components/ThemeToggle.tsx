@@ -31,8 +31,15 @@ export default function ThemeToggle() {
   }, []);
   const toggle = useCallback(() => {
     const next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("br-theme", next); } catch {}
+    if (next === systemTheme()) {
+      // Choosing the theme the system already uses hands control back to the
+      // system: nothing is stored, and later system changes apply again.
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.removeItem("br-theme"); } catch {}
+    } else {
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("br-theme", next); } catch {}
+    }
     setTheme(next); applyMeta(next);
   }, []);
   const dark = theme === "dark";
@@ -47,6 +54,10 @@ export default function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={toggle}
+      // Invisible until the browser's theme is known: before that the label
+      // could be wrong, and without JavaScript the button cannot work. The
+      // space stays reserved, so the nav does not shift when it appears.
+      style={theme === null ? { visibility: "hidden" } : undefined}
     >
       {dark ? <SunIcon /> : <MoonIcon />}
     </button>

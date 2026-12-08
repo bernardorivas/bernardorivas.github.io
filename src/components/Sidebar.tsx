@@ -7,10 +7,14 @@ import ProfileLinks from "@/components/ProfileLinks";
 // because the sidebar takes the space, not because the page is capped.
 export default function Sidebar() {
   return (
-    <aside className="sidebar" aria-label="Contact">
+    <aside className="sidebar" aria-label="Profile">
+      {/* 544px wide for the 272px desktop column at 2x; 280px for the 120 to
+          140px portrait of the stacked layout on tablets and phones. */}
       <img
         className="portrait"
         src="/assets/profile.jpg"
+        srcSet="/assets/profile-280.jpg 280w, /assets/profile.jpg 544w"
+        sizes="(max-width: 430px) 120px, (max-width: 860px) 140px, 272px"
         alt="Portrait of Bernardo Rivas"
         width={220}
         height={275}

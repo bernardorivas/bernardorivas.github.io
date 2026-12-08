@@ -20,6 +20,9 @@
   --column: 72rem;
   --sidebar: 17rem;
   --rail: 7rem;
+  /* One page margin for the header, content and footer, so their left edges
+     line up at every width; the breakpoints below change it. */
+  --gutter: 1.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -85,7 +88,7 @@ body {
   width: 100%;
   max-width: var(--column);
   margin: 0 auto;
-  padding-inline: 1.75rem;
+  padding-inline: var(--gutter);
 }
 
 /* Inside the shell the grid already positions and pads the content column. */
@@ -240,7 +243,7 @@ h3 {
   width: 100%;
   max-width: var(--column);
   margin: 0 auto;
-  padding-inline: 1.75rem;
+  padding-inline: var(--gutter);
 }
 
 .sidebar {
@@ -592,7 +595,6 @@ section { padding: 2.2rem 0 0; }
 @media (max-width: 700px) {
   html { scroll-padding-top: 1rem; }
   body { font-size: 17px; }
-  .wrap { padding-inline: 1.25rem; }
 
   .site-nav .wrap { flex-wrap: wrap; gap: 0.55rem 0.8rem; }
   .brand { flex: 1 1 auto; }
@@ -604,10 +606,12 @@ section { padding: 2.2rem 0 0; }
     margin-left: 0;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 0.45rem 1rem;
+    gap: 0 0.9rem;
   }
 
-  .nav-links a { font-size: 0.78rem; }
+  /* Taller tap targets on touch screens; the padding supplies the row gap. */
+  .nav-links a { font-size: 0.85rem; padding-block: 0.6rem; }
+  .nav-links a[aria-current="page"]::after { bottom: 0.3rem; }
 
   .page { padding-top: 2.2rem; }
   .page-title { font-size: 1.6rem; }
@@ -615,16 +619,20 @@ section { padding: 2.2rem 0 0; }
   .figure-pair { grid-template-columns: minmax(0, 1fr); }
   .entry { grid-template-columns: 1fr; gap: 0.25rem; }
   .entry .rail { padding-top: 0; }
+
+  .entry .links { margin-top: 0; gap: 0 1.1rem; }
+  .entry .links > * { display: inline-block; padding-block: 0.55rem; }
 }
 
 /* Below this the sidebar cannot hold a portrait and a readable column beside
    it, so the shell stacks and the sidebar becomes a banner: portrait on the
    left, role, email and links beside it. */
 @media (max-width: 860px) {
+  :root { --gutter: 1.25rem; }
+
   .shell {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-inline: 1.25rem;
   }
 
   .sidebar {
@@ -649,7 +657,8 @@ section { padding: 2.2rem 0 0; }
 }
 
 @media (max-width: 430px) {
-  .shell { padding-inline: 1rem; }
+  :root { --gutter: 1rem; }
+  .nav-links { column-gap: 0.75rem; }
   .sidebar {
     grid-template-columns: 120px minmax(0, 1fr);
     grid-template-areas:
@@ -664,7 +673,9 @@ section { padding: 2.2rem 0 0; }
     margin-top: 0.15rem;
     overflow-wrap: normal;
   }
-  .profile-links { grid-template-columns: repeat(4, 38px); gap: 0.4rem; }
+  /* minmax lets the icons shrink below 38px on 320px screens instead of
+     pushing the row past the page edge. */
+  .profile-links { grid-template-columns: repeat(4, minmax(0, 38px)); gap: 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
