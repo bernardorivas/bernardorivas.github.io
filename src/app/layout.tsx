@@ -13,6 +13,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="theme-color" content="#faf9f5" />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+        {/* Cloudflare Web Analytics: cookie-free; DNS-only records mean no auto-injection. */}
+        <script
+          type="module"
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "2dc443584dda45c99dadff4fcd42388a"}'
+        />
       </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
