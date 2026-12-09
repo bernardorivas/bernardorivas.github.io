@@ -29,7 +29,7 @@ export const courseGroups: CourseGroup[] = [
       {
         id: "course-data-4980",
         term: "Spring 2026",
-        title: "Advanced Topics in Data Science",
+        title: "Advanced Topics in Data Science (Data Visualization)",
         meta: "DATA 4980",
       },
     ],

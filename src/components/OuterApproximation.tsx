@@ -161,18 +161,21 @@ export default function OuterApproximation({ data }: { data: FigureData }) {
   const copy = softwareCopy.oaFigure;
   return (
     <figure className="oa-figure" ref={figureRef}>
-      <canvas ref={canvasRef} className="oa-canvas" width={960} height={540} role="img" aria-label={copy.aria}>
-        {copy.aria}
-      </canvas>
-      {/* the only control: a pause button in the corner of the figure (see .oa-toggle) */}
-      <button
-        ref={toggleRef}
-        type="button"
-        className="simulation-toggle oa-toggle"
-        aria-label="Pause animation"
-        data-state="playing"
-        title="Pause animation"
-      />
+      <div className="oa-stage">
+        <canvas ref={canvasRef} className="oa-canvas" width={960} height={540} role="img" aria-label={copy.aria}>
+          {copy.aria}
+        </canvas>
+        {/* the only control: a pause button in the corner of the figure (see .oa-toggle) */}
+        <button
+          ref={toggleRef}
+          type="button"
+          className="simulation-toggle oa-toggle"
+          aria-label="Pause animation"
+          data-state="playing"
+          title="Pause animation"
+        />
+      </div>
+      <figcaption className="oa-caption">{copy.caption}</figcaption>
     </figure>
   );
 }

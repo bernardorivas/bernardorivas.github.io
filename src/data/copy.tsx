@@ -61,6 +61,8 @@ export const softwareCopy = {
   oaFigure: {
     aria:
       "Animated grid over the phase plane of the Van der Pol oscillator. A few cells move along the flow to their images under the time-1.3 map, and the grid cells covering each image are shaded. Then every cell is joined to the cells covering its image. Two groups of cells remain, one around the equilibrium and one around the periodic orbit, and they move aside as the two vertices of a Morse graph. The cells between the two groups and a copy of the second join the first; together they straighten into a disk whose boundary closes up into a sphere, while the second group shrinks to a circle, with an arrow from the sphere to the circle.",
+    caption:
+      "Outer approximation and Conley–Morse graph of the time-1.3 map of the Van der Pol oscillator.",
   },
 };
 
@@ -78,7 +80,8 @@ export const talksCopy = {
 
 export const leanCopy = {
   h1: "Lean",
-  intro: "I have been using Lean to formalize toy projects and design courses. If that's something you're interested in, let's talk. (:",
+  intro:
+    "Formalization projects and course-design experiments in Lean, connecting computational dynamics and rigorous numerics with machine-verified proofs.",
   projectsHeading: "Projects",
 };
 

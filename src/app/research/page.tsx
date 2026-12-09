@@ -6,7 +6,7 @@ import PublicationEntry from "@/components/PublicationEntry";
 export const metadata = buildMetadata({
   title: "Research — Bernardo Rivas",
   description:
-    "Papers, preprints, and work in preparation by Bernardo Rivas on hybrid systems, regulatory networks, and learned dynamics.",
+    "Papers, preprints, and work in preparation by Bernardo Rivas on Conley theory, hybrid systems, regulatory networks, and learned dynamics.",
   path: "/research",
 });
 
