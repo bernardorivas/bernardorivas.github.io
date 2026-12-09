@@ -7,7 +7,7 @@ import PublicationEntry from "@/components/PublicationEntry";
 export const metadata = buildMetadata({
   title: "Bernardo Rivas",
   description:
-    "Bernardo Rivas is a postdoctoral fellow in mathematics at the University of Toledo, working on nonlinear and hybrid dynamics.",
+    "Bernardo Rivas is a postdoctoral fellow in mathematics at the University of Toledo, working on nonlinear dynamics, Conley theory, hybrid and data-driven systems, and computer-assisted proofs.",
   path: "/",
   ogType: "profile",
 });
@@ -22,9 +22,15 @@ export default function Home() {
       <div className="wrap page home-page">
         {/* The portrait and contact row live in the persistent sidebar. */}
         <h1 className="page-title">{homeCopy.h1}</h1>
-        {homeCopy.paragraphs.map((p) => (
-          <p className="page-intro" key={p}>{p}</p>
-        ))}
+        <p className="page-intro">{homeCopy.intro}</p>
+        <ul className="interest-list">
+          {homeCopy.interests.map((item) => (
+            <li key={item.label}>
+              <strong>{item.label}:</strong> {item.description}
+            </li>
+          ))}
+        </ul>
+        <p className="page-intro">{homeCopy.bio}</p>
 
         <section aria-labelledby="recent-title">
           <h2 className="group-head" id="recent-title">{homeCopy.recentHeading}</h2>

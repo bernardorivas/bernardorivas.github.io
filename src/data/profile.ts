@@ -41,13 +41,13 @@ export const profile = {
     ],
     knowsAbout: [
       "Nonlinear dynamics",
-      "Combinatorial dynamics",
-      "Computational topology",
-      "Chaotic dynamics",
       "Conley index theory",
+      "Homological dynamics",
       "Hybrid dynamical systems",
+      "Data-driven dynamical systems",
       "Gene regulatory networks",
-      "Rigorous computation",
+      "Computer-assisted proofs",
+      "Formal verification in Lean",
     ],
   },
 };

@@ -1,9 +1,24 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import Home from "@/app/page";
 import Research from "@/app/research/page";
+import { homeCopy } from "@/data/copy";
 import { researchPublicationGroups, researchPublications, recentPublications } from "@/data/publications";
 import { talks } from "@/data/talks";
+
+describe("home", () => {
+  it("renders the landing intro, itemized interests, and bio", () => {
+    const markup = renderToStaticMarkup(createElement(Home));
+    expect(markup).toContain(homeCopy.intro);
+    expect(markup).toContain('<ul class="interest-list">');
+    for (const item of homeCopy.interests) {
+      expect(markup).toContain(`<strong>${item.label}:</strong>`);
+      expect(markup).toContain(item.description);
+    }
+    expect(markup).toContain(homeCopy.bio);
+  });
+});
 
 describe("publications", () => {
   it("has ten research entries", () => {

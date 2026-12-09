@@ -340,6 +340,30 @@ h3 {
 
 .home-page .page-intro { max-width: none; }
 
+.interest-list {
+  margin: 0.75rem 0 1.15rem;
+  padding-left: 1.25rem;
+  text-align: left;
+  hyphens: none;
+  text-wrap: pretty;
+}
+
+.interest-list li {
+  margin: 0 0 0.5rem;
+}
+
+.interest-list li:last-child {
+  margin-bottom: 0;
+}
+
+.interest-list li::marker {
+  color: var(--ink-soft);
+}
+
+.interest-list strong {
+  font-weight: 600;
+}
+
 @media (min-width: 701px) {
   .home-page .entry { gap: 0.8rem; }
 }
