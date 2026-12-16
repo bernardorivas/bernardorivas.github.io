@@ -1,0 +1,174 @@
+[
+  {
+    "spec": "X : (X)(~Y)\nY : (X)(Y)",
+    "names": [
+      "X",
+      "Y"
+    ],
+    "size": 1600,
+    "dimension": 2,
+    "boxes": 9,
+    "topCells": 64,
+    "cells": 256,
+    "factors": [
+      {
+        "name": "X",
+        "logic": 20,
+        "order": 2,
+        "essential": false
+      },
+      {
+        "name": "Y",
+        "logic": 20,
+        "order": 2,
+        "essential": false
+      }
+    ]
+  },
+  {
+    "spec": "X : ~Y\nY : ~X",
+    "names": [
+      "X",
+      "Y"
+    ],
+    "size": 9,
+    "dimension": 2,
+    "boxes": 4,
+    "topCells": 36,
+    "cells": 144,
+    "factors": [
+      {
+        "name": "X",
+        "logic": 3,
+        "order": 1,
+        "essential": false
+      },
+      {
+        "name": "Y",
+        "logic": 3,
+        "order": 1,
+        "essential": false
+      }
+    ]
+  },
+  {
+    "spec": "X : ~Z\nY : ~X\nZ : ~Y",
+    "names": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "size": 27,
+    "dimension": 3,
+    "boxes": 8,
+    "topCells": 216,
+    "cells": 1728,
+    "factors": [
+      {
+        "name": "X",
+        "logic": 3,
+        "order": 1,
+        "essential": false
+      },
+      {
+        "name": "Y",
+        "logic": 3,
+        "order": 1,
+        "essential": false
+      },
+      {
+        "name": "Z",
+        "logic": 3,
+        "order": 1,
+        "essential": false
+      }
+    ]
+  },
+  {
+    "spec": "X : (Y)(~Z) : E\nY : (Z)(~X) : E\nZ : (X)(~Y) : E",
+    "names": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "size": 2744,
+    "dimension": 3,
+    "boxes": 27,
+    "topCells": 512,
+    "cells": 4096,
+    "factors": [
+      {
+        "name": "X",
+        "logic": 7,
+        "order": 2,
+        "essential": true
+      },
+      {
+        "name": "Y",
+        "logic": 7,
+        "order": 2,
+        "essential": true
+      },
+      {
+        "name": "Z",
+        "logic": 7,
+        "order": 2,
+        "essential": true
+      }
+    ]
+  },
+  {
+    "spec": "TGF : (~miR200)(~Ovol2) : E\nZeb1 : (~miR200)(~Ovol2)(Snail1) : E\nSnail1 : (~miR34)(TGF) : E\nOvol2 : ~Zeb1 : E\nmiR200 : (~Zeb1)(~Snail1) : E\nmiR34 : (~Zeb1)(~Snail1) : E",
+    "names": [
+      "TGF",
+      "Zeb1",
+      "Snail1",
+      "Ovol2",
+      "miR200",
+      "miR34"
+    ],
+    "size": 21563136,
+    "dimension": 6,
+    "boxes": 576,
+    "topCells": 230400,
+    "cells": 14745600,
+    "factors": [
+      {
+        "name": "TGF",
+        "logic": 2,
+        "order": 1,
+        "essential": true
+      },
+      {
+        "name": "Zeb1",
+        "logic": 382,
+        "order": 6,
+        "essential": true
+      },
+      {
+        "name": "Snail1",
+        "logic": 14,
+        "order": 6,
+        "essential": true
+      },
+      {
+        "name": "Ovol2",
+        "logic": 1,
+        "order": 2,
+        "essential": true
+      },
+      {
+        "name": "miR200",
+        "logic": 7,
+        "order": 2,
+        "essential": true
+      },
+      {
+        "name": "miR34",
+        "logic": 2,
+        "order": 1,
+        "essential": true
+      }
+    ]
+  }
+]

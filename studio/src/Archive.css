@@ -1,0 +1,33 @@
+.archive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 16px;
+  height: max(420px, calc(100dvh - 200px));
+}
+.archive-graph {
+  min-height: 0;
+  overflow: hidden;
+}
+.archive-details {
+  padding: 18px;
+  overflow: auto;
+}
+.archive-details .row {
+  flex-wrap: wrap;
+}
+.archive-details h2,
+.archive-details h3 {
+  margin: 18px 0 6px;
+}
+.archive-details pre {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max(310px, 52dvh) auto;
+    height: auto;
+  }
+}

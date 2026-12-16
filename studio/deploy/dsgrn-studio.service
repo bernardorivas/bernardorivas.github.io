@@ -1,0 +1,44 @@
+[Unit]
+Description=DSGRN Studio computation API
+After=network.target
+
+[Service]
+Type=exec
+DynamicUser=yes
+StateDirectory=dsgrn-studio
+StateDirectoryMode=0700
+WorkingDirectory=/opt/dsgrn-studio/current
+Environment=STUDIO_ORIGIN=https://bernardorivas.com
+Environment=STUDIO_DB=/var/lib/dsgrn-studio/runs.sqlite
+Environment=HOME=/var/lib/dsgrn-studio
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+Environment=PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+ExecStart=/opt/dsgrn-studio/current/.venv/bin/python -m uvicorn api.public:app --host 127.0.0.1 --port 8916 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --limit-concurrency=32 --no-access-log
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateDevices=yes
+PrivateTmp=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+UMask=0077
+LimitCORE=0
+MemoryHigh=2600M
+MemoryMax=3G
+MemorySwapMax=0
+CPUQuota=175%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Retired figures, kept for restoration and excluded from the build.
     "archive/**",
+    "studio/**",
   ]),
 ]);
 

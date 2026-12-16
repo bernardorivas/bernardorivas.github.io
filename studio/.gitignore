@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.sqlite*
+.studio/
+.pytest_cache/
+__pycache__/
+.ruff_cache/
+.venv/
+*.db
+*.db-*

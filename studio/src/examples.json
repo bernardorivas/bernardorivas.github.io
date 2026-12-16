@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Mixed-2",
+    "spec": "X : (X)(~Y)\nY : (X)(Y)"
+  },
+  {
+    "name": "Toggle switch",
+    "spec": "X : ~Y\nY : ~X"
+  },
+  {
+    "name": "Repressilator",
+    "spec": "X : ~Z\nY : ~X\nZ : ~Y"
+  },
+  {
+    "name": "Dense 3D",
+    "spec": "X : (Y)(~Z) : E\nY : (Z)(~X) : E\nZ : (X)(~Y) : E"
+  },
+  {
+    "name": "EMT 6D",
+    "spec": "TGF : (~miR200)(~Ovol2) : E\nZeb1 : (~miR200)(~Ovol2)(Snail1) : E\nSnail1 : (~miR34)(TGF) : E\nOvol2 : ~Zeb1 : E\nmiR200 : (~Zeb1)(~Snail1) : E\nmiR34 : (~Zeb1)(~Snail1) : E"
+  }
+]

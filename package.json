@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "preview:studio": "bash scripts/preview-studio.sh",
     "prebuild": "npm test",
     "build": "next build",
-    "postbuild": "python3 scripts/linkcheck.py && bash scripts/check-assets.sh",
+    "postbuild": "node scripts/build-studio.mjs && python3 scripts/linkcheck.py && bash scripts/check-assets.sh",
     "lint": "eslint",
     "test": "vitest run",
     "verify": "npm run build"

@@ -1,0 +1,145 @@
+.phase-view {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  color: #19334a;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.phase-view fieldset {
+  margin: 0;
+  padding: 9px 10px 0;
+  min-width: 0;
+  border: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.phase-view label,
+.phase-view .phase-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.phase-view fieldset label {
+  position: relative;
+  font-size: 11px;
+  font-weight: 500;
+  color: #526a7d;
+}
+.phase-view fieldset svg {
+  position: absolute;
+  right: 4px;
+  pointer-events: none;
+}
+.phase-view select {
+  appearance: none;
+  color: #19334a;
+  border: 1px solid #d7e0e6;
+  border-radius: 5px;
+  background: #fff;
+  max-width: 106px;
+  height: 25px;
+  padding: 0 19px 0 6px;
+  cursor: pointer;
+}
+.phase-view select:hover {
+  border-color: #087c72;
+}
+.phase-view .phase-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.phase-view .phase-plot p {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  height: 100%;
+  padding-inline: 15px;
+}
+.phase-view .phase-plot svg {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+.phase-view[aria-busy='true'] .phase-plot {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.phase-view .phase-ticks {
+  fill: #61798c;
+  font-size: 10px;
+}
+.phase-view .phase-axis {
+  fill: #19334a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.phase-view .phase-cell {
+  cursor: crosshair;
+}
+.phase-view .phase-cell[role='button'] {
+  cursor: pointer;
+}
+.phase-view .phase-cell[aria-pressed='true'] {
+  stroke: #19334a;
+  stroke-width: 3;
+}
+.phase-view .phase-cell:focus-visible {
+  outline: 2px solid #087c72;
+}
+.phase-view .phase-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 5px 12px;
+  flex: none;
+  min-height: 36px;
+  border-top: 1px solid #e4ebef;
+  font-size: 11px;
+  color: #536b7e;
+}
+.phase-view .phase-status b {
+  color: #19334a;
+}
+.phase-view .phase-status button {
+  color: #19334a;
+  background: none;
+  font-size: inherit;
+  border: none;
+  padding: 0;
+}
+.phase-view .phase-status button:hover {
+  color: #087c72;
+}
+.phase-view .phase-status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.phase-view .phase-status input {
+  margin: 0;
+  accent-color: #087c72;
+  cursor: pointer;
+}
+@container (max-width: 405px) {
+  .phase-view .phase-status {
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .phase-view .phase-status > :first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
+}

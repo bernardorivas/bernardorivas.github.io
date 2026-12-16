@@ -1,0 +1,29 @@
+{
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 12s
+			write 120s
+			idle 60s
+		}
+	}
+}
+
+dsgrn-api.bernardorivas.com {
+	request_body {
+		max_size 64KiB
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+	}
+
+	reverse_proxy 127.0.0.1:8916 {
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 105s
+		}
+	}
+}

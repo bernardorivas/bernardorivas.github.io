@@ -12,9 +12,12 @@ describe("teaching landing", () => {
 });
 
 describe("projects", () => {
-  it("has 5, each linking straight out", () => {
-    expect(projects).toHaveLength(5);
-    for (const p of projects) {
+  it("keeps the five external projects and links to Studio on this site", () => {
+    const external = projects.filter(p => p.id !== "project-dsgrn-studio");
+    expect(external).toHaveLength(5);
+    expect(projects.filter(p => p.id === "project-dsgrn-studio").map(p => p.link.href))
+      .toEqual(["/dsgrn/"]);
+    for (const p of external) {
       expect(p).not.toHaveProperty("role");
       expect(p.link.href).toMatch(/^https:\/\//);
     }

@@ -1,0 +1,52 @@
+.lookup .modal-body {
+  display: grid;
+  gap: 14px;
+  max-height: 76vh;
+}
+.lookup .row {
+  flex-wrap: wrap;
+}
+.lookup textarea {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 12px/1.6 var(--mono);
+  width: 100%;
+  min-height: 176px;
+  resize: vertical;
+}
+.lookup-grid {
+  max-height: 35vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 3px;
+}
+.lookup-grid code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.lookup-grid input,
+.lookup-grid label {
+  min-width: 0;
+  width: 100%;
+}
+.lookup-match {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--wash);
+  display: grid;
+  gap: 8px;
+}
+.lookup-match b {
+  color: var(--teal);
+}
+.setup .lookup-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}

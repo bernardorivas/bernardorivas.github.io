@@ -1,0 +1,121 @@
+.pg-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.pg-view .color-key {
+  flex: none;
+  max-height: 86px;
+  overflow: auto;
+}
+.pg-view .compact {
+  max-width: 100%;
+}
+.parameter-graph {
+  position: relative;
+  flex: 1;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.parameter-graph canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+.parameter-graph .pg-base {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.parameter-graph canvas:focus-visible {
+  outline: 2px solid #087c72;
+  outline-offset: -2px;
+}
+.parameter-graph canvas:active {
+  cursor: grabbing !important;
+}
+.parameter-graph .pg-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid #d7e0e6;
+  box-shadow: 0 1px 4px #1834510d;
+  background: #ffffffed;
+}
+.parameter-graph .pg-tools button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  color: #294962;
+  border: 0;
+  box-shadow: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.parameter-graph .pg-tools button + button {
+  border-top: 1px solid #e2e8ec;
+}
+.parameter-graph .pg-tools button:hover {
+  color: #087c72;
+  background: #eff8f6;
+}
+.parameter-graph .pg-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.parameter-graph .pg-tip {
+  position: absolute;
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+  width: 180px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #dbe3e8;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: 0 4px 16px #1834511a;
+  color: #51677b;
+  line-height: 1.3;
+  font-size: 11px;
+  text-align: left;
+}
+.parameter-graph .pg-tip strong {
+  color: #183451;
+  font-size: 12px;
+}
+.parameter-graph .pg-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #6b8394;
+  font-size: 13px;
+  pointer-events: none;
+}
+@container (max-height: 176px) {
+  .parameter-graph .pg-tools {
+    flex-direction: row;
+    top: 4px;
+    right: 4px;
+  }
+  .parameter-graph .pg-tools button + button {
+    border-top: none;
+  }
+}
