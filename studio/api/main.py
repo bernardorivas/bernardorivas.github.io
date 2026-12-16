@@ -187,22 +187,18 @@ def snapshot(request: Request, job: str, index: int | None = None):
 
 class Slice(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    axes: list[int] = Field(min_length=2, max_length=2)
+    axes: list[int] = Field(min_length=2, max_length=3)
     fixed: list[int] = Field(max_length=32)
 
 
 @routes.post("/runs/{job}/parameters/{index}/slice")
 def projection(request: Request, job: str, index: int, data: Slice):
-    from .dynamics import compute_slice
+    from .dynamics import compute_slice, validate_slice
 
     detail = request.app.state.jobs.detail(job, index, owner=owner(request))
     if "field" not in detail:
         raise ValueError("This run does not include a rook field.")
-    shape = detail["field"]["shape"]
-    if len(data.fixed) != len(shape) or any(not 0 <= c < n for c, n in zip(data.fixed, shape)):
-        raise ValueError("Choose a valid coordinate for each axis of this grid.")
-    if len(set(data.axes)) != 2 or any(a not in range(len(shape)) for a in data.axes):
-        raise ValueError("Choose two distinct axes in the network.")
+    validate_slice(detail["field"]["shape"], data.axes, data.fixed)
     config = status(request, job)["config"]
     args = dict(i=index, level=config["level"], axes=data.axes, fixed=data.fixed, morse=detail.get("morse"))
     if request.app.state.public:

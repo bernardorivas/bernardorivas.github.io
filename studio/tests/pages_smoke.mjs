@@ -1,4 +1,4 @@
-// Run the published JavaScript and both example reports from disk. jsdom has no layout or GPU.
+// Run the published JavaScript and example reports from disk. jsdom has no layout or GPU.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -24,7 +24,7 @@ window.ResizeObserver = class {
 window.HTMLCanvasElement.prototype.getContext = () => null
 window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true }
 
-const examples = ['mixed-2', 'emt-6d'].map(id => 'examples/' + id + '.b64')
+const examples = ['mixed-2', 'repressilator', 'emt-6d'].map(id => 'examples/' + id + '.b64')
 const loaded = new Set()
 window.fetch = async (target, init) => {
   try {
@@ -84,6 +84,16 @@ async function boundary(inside, allCells) {
   await wait('interior cells restored', () => counts(inside))
   assert.equal(find('.phase-cell').getAttribute('aria-label'), first)
 }
+function selectView(label, value) {
+  const box = find('.phase-view select[aria-label="' + label + '"]')
+  assert.ok(box && !box.disabled, label)
+  box.value = value
+  assert.equal(box.value, value)
+  box.dispatchEvent(new window.Event('change', { bubbles: true }))
+}
+const status = text => find('.phase-status')?.textContent.includes(text)
+const key = name => find('.cube-viewport').dispatchEvent(new window.KeyboardEvent('keydown', { key: name, bubbles: true }))
+const chooseMorse = id => find('.native-morse .node[data-id="' + id + '"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
 async function colors(value, label) {
   const select = find('select[aria-label="Graph coloring"]')
   select.value = value
@@ -246,14 +256,69 @@ try {
   await wait('opened result', () => find('#parameter')?.value === '50' && !find('.lookup'))
   await back()
 
+  await example('repressilator', 13, 2)
+  assert.match(find('.results-head').textContent, /27 of 27 parameters · 54 edges/)
+  assert.ok(status('27 cells · 67 transitions'))
+  assert.equal(all('.cube-viewport polygon').length, 13 * 3)
+  const points = () => find('.cube-viewport polygon')?.getAttribute('points')
+  const start = points()
+  key('ArrowLeft')
+  await wait('3D rotation', () => points() !== start)
+  find('button[aria-label="Reset 3D view"]').click()
+  await wait('camera reset', () => points() === start)
+  key(']')
+  await wait('keyboard cell focus', () => status('Grade'))
+  key('Enter')
+  await wait('3D Morse selection', () => chosen() !== undefined)
+  key('Escape')
+  await wait('clear 3D selection', () => chosen() === undefined)
+  assert.ok(!find('input[aria-label="Arrows"]').checked)
+  find('input[aria-label="Arrows"]').click()
+  await wait('3D arrows', () => find('.cube-single path'))
+  selectView('Clip along axis', '2')
+  await wait('clipping', () => status('18 cells · 41 transitions'))
+  selectView('View mode', 'gallery')
+  await wait('parallel slices', () => all('.phase-layer').length === 3)
+  assert.equal(all('.phase-cell').length, 27)
+  button('Z = 1').click()
+  await wait('open plane', () => status('9 cells · 12 transitions'))
+  await back()
+
   await example('emt-6d', 0, 4)
   assert.equal(counts().checked, false)
   counts().click()
   await wait('EMT label', () => labels().includes('(7,306 cells)'))
+  assert.ok(status('147 cells · 351 transitions'))
+  selectView('View mode', 'plane')
+  await wait('EMT default plane', () => all('.phase-cell').length === 21)
   await boundary([21, 33], [45, 77])
+  selectView('View mode', 'project2')
+  await wait('projected support', () => status('7,309 support cells · 21 occupied bins'))
+  assert.ok(!find('input[aria-label="Arrows"]'))
+  assert.ok(find('[aria-label="M3 at (1, 1), 324 support cells"]'))
+  selectView('View mode', 'project3')
+  await wait('3D projection', () => find('[aria-label^="3D Morse support"]'))
+  assert.ok(!find('input[aria-label="Arrows"]'))
+  selectView('View mode', 'cube')
+  await wait('return to cube', () => status('147 cells · 351 transitions'))
+  chooseMorse(1)
+  await wait('follow M1', () => find('[aria-label="Fixed Ovol2"]')?.value === '1' && status('Morse set 1'))
+  selectView('Find slice', '0')
+  await wait('impossible pair', () => find('.phase-note')?.textContent.includes('No shared 3D slice'))
+  selectView('Find slice', '2')
+  await wait('separate sets', () => find('.phase-note')?.textContent.includes('distance 7'))
+  find('[aria-label="Clear Morse selection"]').click()
+  await wait('three-set slice', () => status('147 cells · 380 transitions'))
+  selectView('Find slice', 'transitions')
+  await wait('largest transition count', () => status('245 cells · 910 transitions'))
+  selectView('Find slice', 'sets')
+  await wait('most sets', () => status('147 cells · 380 transitions'))
   find('button[title="Next result"]').click()
   await parameter(5390784, 5)
   assert.ok(counts().checked && labels().includes('(4,296 cells)'))
+  assert.ok(status('147 cells · 351 transitions'))
+  selectView('View mode', 'plane')
+  await wait('EMT second plane', () => all('.phase-cell').length === 21)
   await boundary([21, 33], [45, 77])
   await back()
   assert.deepEqual([...loaded], examples)

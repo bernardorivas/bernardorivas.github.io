@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     id: "project-dsgrn-studio",
     name: "DSGRN Studio",
-    description: "Design a regulatory network, explore the Mixed-2 and EMT examples, or compute parameter graphs and Conley–Morse diagrams on your computer.",
+    description: "Design a regulatory network, explore the Mixed-2, repressilator, and EMT examples, or compute parameter graphs and Conley–Morse diagrams on your computer.",
     link: { label: "Open Studio", href: "/dsgrn/" },
   },
   {

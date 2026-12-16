@@ -119,6 +119,17 @@ def test_slice_matches_the_induced_subgraph(monkeypatch):
     assert small["morse"] == whole["morse"]
     default_plane = small["field"]
     assert default_plane["sliced"] and len(default_plane["cells"]) == 25
+    volume = default_plane.pop("volume")
+    assert volume["grades"] == [cell["grade"] for cell in field["cells"]]
+    assert len(volume["extra"]) == 12
+    # Reconstruct native IDs from the compact indices. The padded and dense strides differ.
+    native = [cell["id"] for cell in field["cells"]]
+    restored = [[native[i], native[j]] for i, j in volume["extra"]]
+    for i, mask in enumerate(volume["masks"]):
+        for bit, offset in enumerate((-1, 1, -5, 5, -25, 25, 0)):
+            if mask & (1 << bit):
+                restored.append([native[i], native[i + offset]])
+    assert sorted(restored) == field["edges"]
     assert any(cell["morse"] == 0 for cell in default_plane["cells"])
     assert default_plane == dynamics.compute_slice(
         pg, 13, 3, [0, 1], default_plane["fixed"], whole["morse"]
@@ -129,6 +140,34 @@ def test_slice_matches_the_induced_subgraph(monkeypatch):
     assert plane["cells"] == [c for c in field["cells"] if c["coords"][1] == 3]
     ids = {c["id"] for c in plane["cells"]}
     assert plane["edges"] == [[x, y] for x, y in field["edges"] if x in ids and y in ids]
+    cube = dynamics.compute_slice(pg, 13, 3, [1, 2, 0], [0, 0, 0], whole["morse"])
+    assert not cube["sliced"] and cube["cells"] == field["cells"] and cube["edges"] == field["edges"]
+
+
+def test_three_axes_give_induced_cube_in_a_four_dimensional_grid():
+    pg = parameter_graph("X : ~W\nY : ~X\nZ : ~Y\nW : ~Z")
+    whole = dynamics.compute_parameter(pg, 40, 3, True, ["morse"])
+    cube = dynamics.compute_slice(pg, 40, 3, [3, 2, 0], [0, 3, 0, 0], whole["morse"])
+    assert cube["sliced"] and cube["axes"] == [3, 2, 0]
+    assert cube["cells"] == [c for c in whole["field"]["cells"] if c["coords"][1] == 3]
+    ids = {c["id"] for c in cube["cells"]}
+    assert len(ids) == 125
+    assert cube["edges"] == [[x, y] for x, y in whole["field"]["edges"] if x in ids and y in ids]
+
+
+def test_volume_limits_leave_a_usable_slice(monkeypatch):
+    pg = parameter_graph(RING)
+    monkeypatch.setattr(dynamics, "_MAX_FIELD_CELLS", 100)
+    plane = dynamics.compute_parameter(pg, 13, 3, True, ["field"], include_volume=False)["field"]
+    assert "volume" not in plane and len(plane["cells"]) == 25
+    monkeypatch.setattr(dynamics, "_MAX_VOLUME_CELLS", 124)
+    assert dynamics.compute_parameter(pg, 13, 3, True, ["field"])["field"] == plane
+    monkeypatch.setattr(dynamics, "_MAX_VOLUME_CELLS", 125)
+    monkeypatch.setattr(dynamics, "_MAX_EXTRA_EDGES", 1)
+    assert dynamics.compute_parameter(pg, 13, 3, True, ["field"])["field"] == plane
+    monkeypatch.setattr(dynamics, "_MAX_SLICE_CELLS", 100)
+    with pytest.raises(ValueError, match="budget"):
+        dynamics.compute_slice(pg, 13, 3, [0, 1, 2], [0, 0, 0])
 
 
 def test_invalid_indices_and_products():
@@ -138,6 +177,11 @@ def test_invalid_indices_and_products():
             dynamics.compute_parameter(pg, i, level, True, products)
     pg = parameter_graph(RING)
     for axes, fixed in [
+        ([0], [1, 1, 1]),
+        ([0, 1, 0], [1, 1, 1]),
+        ([1, 2, 3], [1, 1, 1]),
+        ([False, 1, 2], [1, 1, 1]),
+        ([0, 1, 2, 0], [1, 1, 1]),
         ([0, 0], [1, 1, 1]),
         ([0, 3], [1, 1, 1]),
         ([0, 1], [0, 1]),

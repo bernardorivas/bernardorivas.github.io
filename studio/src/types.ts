@@ -68,8 +68,9 @@ export type Field = {
   cells: { id: number; coords: number[]; grade: number; morse: number | null }[]
   edges: [number, number][]
   sliced: boolean
-  axes: [number, number]
+  axes: number[]
   fixed: number[]
+  volume?: { grades: number[]; masks: number[]; extra?: [number, number][] }
 }
 export type Vertex = {
   id: number

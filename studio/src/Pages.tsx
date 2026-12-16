@@ -4,7 +4,8 @@ import Report, { readReport } from './Report'
 
 const studies = [
   { id: 'mixed-2', name: 'Mixed-2', summary: 'All 1,600 parameters and 5,600 edges, with connection matrices and sheaf cohomology.' },
-  { id: 'emt-6d', name: 'EMT 6D', summary: 'Parameters 0 and 5,390,784, with native Conley–Morse diagrams and a rook-field slice.' },
+  { id: 'repressilator', name: 'Repressilator', summary: 'Rotate the three-dimensional complex and inspect parallel slices through a Morse set.' },
+  { id: 'emt-6d', name: 'EMT 6D', summary: 'Explore 2D and 3D slices and project Morse sets for parameters 0 and 5,390,784.' },
 ]
 
 function currentStudy() {

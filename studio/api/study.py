@@ -10,6 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .networks import describe_parameter, essential_ids, parse_network, select_ids
 
+# Bound optional offline field data across a batch, even for local research jobs.
+_VOLUME_BATCH_TOP_CELLS = 1_000_000
+
 Point = Annotated[dict[Annotated[str, Field(max_length=144)], Annotated[float, Field(gt=0, allow_inf_nan=False)]],
                   Field(min_length=1, max_length=512)]
 
@@ -113,6 +116,8 @@ def estimate(study, *, public=False):
         seconds += n * per + edges * (0.000004 * top + 0.00000012 * cells) + 1
         memory += 180 + (min(n * top, 250_000) + 2 * top) * 0.001
     storage = n * (1200 + (min(top, 4096) * 90 if p else 0)) + edges * 80
+    if "field" in p and top > 4096 and n * top <= _VOLUME_BATCH_TOP_CELLS:
+        storage += n * min(top, 120_000) * 12
     return {
         "count": n,
         "edges": edges,
@@ -164,11 +169,13 @@ def run_study(config, progress, save, *, public=False):
     region_graph = nx.Graph()
     stage = "Computing dynamics" if products else "Building parameter graph"
     progress(stage, 0, len(ids))
+    include_volume = len(ids) * info["topCells"] <= _VOLUME_BATCH_TOP_CELLS
     for done, i in enumerate(ids, 1):
         detail = describe_parameter(pg, i)
         if config.get("point") is not None and i == config["seed"]:
             detail["Parameter"] = config["point"]
-        detail.update(compute_parameter(pg, i, config["level"], config["prune"], products))
+        detail.update(compute_parameter(pg, i, config["level"], config["prune"], products,
+                                        include_volume=include_volume))
         node = {"id": i, "essential": i in essential, "neighbors": [j for j in detail["neighbors"] if j in included]}
         if "morse" in detail:
             graph = detail["morse"]

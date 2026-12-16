@@ -145,9 +145,19 @@ def test_single_emt_and_slice(client, index, vertices, arrows):
     morse = detail["morse"]
     assert (len(morse["vertices"]), len(morse["edges"])) == (vertices, arrows)
     assert "<svg" in morse["svg"] and detail["field"]["sliced"]
+    volume = detail["field"]["volume"]
+    assert len(volume["grades"]) == len(volume["masks"]) == 99_225
     query = {"axes": [1, 4], "fixed": detail["field"]["fixed"]}
     plane = client.post(endpoint + "/slice", json=query).raise_for_status().json()
     assert plane["axes"] == [1, 4] and plane["cells"]
+    cube_query = {**query, "axes": [4, 0, 1]}
+    cube = client.post(endpoint + "/slice", json=cube_query).raise_for_status().json()
+    assert cube["axes"] == [4, 0, 1] and "volume" not in cube and len(cube["cells"]) == 315
+    assert plane["cells"] == [c for c in cube["cells"] if c["coords"][0] == cube["fixed"][0]]
+    ids = {cell["id"] for cell in plane["cells"]}
+    assert plane["edges"] == [[x, y] for x, y in cube["edges"] if x in ids and y in ids]
+    for axes in ([0, 1, 2, 3], [0, 1, 0], [0, 1, 6], [0, 1, False]):
+        assert client.post(endpoint + "/slice", json={**query, "axes": axes}).status_code == 422
 
 
 def test_slow_body_releases_capacity(monkeypatch):

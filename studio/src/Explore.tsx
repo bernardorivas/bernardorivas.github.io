@@ -502,7 +502,7 @@ export default function Explore({ job, result: r, cellCounts, onDetail, onConfig
       live = false
     }
   }, [target, view, load])
-  async function slice(axes: [number, number], fixed: number[]) {
+  async function slice(axes: number[], fixed: number[]) {
     const token = ++revision.current
     setBusy(true)
     fail('')
@@ -512,12 +512,14 @@ export default function Explore({ job, result: r, cellCounts, onDetail, onConfig
         const d = { ...detail, field: f }
         setDetail(d)
         onDetail(d)
+        return true
       }
     } catch (e) {
       if (revision.current === token) fail((e as Error).message)
     } finally {
       if (revision.current === token) setBusy(false)
     }
+    return false
   }
   function step(next: number) {
     const index = matches.findIndex((v) => v.id === id)
@@ -803,13 +805,14 @@ export default function Explore({ job, result: r, cellCounts, onDetail, onConfig
               {has('Cubical complex') && (
                 <Panel
                   title="Cubical complex"
-                  actions={<span className="subtle">Rook field F{cfg.level}</span>}
+                  actions={<span className="subtle">{r.info.dimension}D · Rook field F{cfg.level}</span>}
                 >
                   {detail?.field && (
                     <div className="plot-area">
                       <PhaseView
                         key={id}
                         field={detail.field}
+                        morse={detail.morse}
                         showBoundary={showBoundary}
                         setShowBoundary={setShowBoundary}
                         names={r.info.names}

@@ -11,7 +11,7 @@ from contextlib import closing
 from pathlib import Path
 
 # Bump when a change to the computation or result format invalidates cached runs.
-_CACHE_VERSION = "2"
+_CACHE_VERSION = "3"
 _STATUS = "id, config, state, done, total, stage, error, created, started, finished"
 
 # Public service budgets. The local research scheduler retains its original limits.

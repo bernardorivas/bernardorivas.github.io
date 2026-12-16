@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const origin = process.env.NEXT_PUBLIC_DSGRN_API_ORIGIN || "";
 const read = (file) => readFileSync("out/" + file, "utf8");
 const options = { cwd: "studio", stdio: "inherit", env: { ...process.env, VITE_API_ORIGIN: origin } };
-const examples = ["mixed-2.b64", "emt-6d.b64"];
+const examples = ["mixed-2.b64", "repressilator.b64", "emt-6d.b64"];
 const zip = "DSGRN-Studio.zip";
 assert.ok(read("index.html").includes('href="/dsgrn/"'));
 assert.ok(read("sitemap.xml").includes("bernardorivas.com/dsgrn/"));

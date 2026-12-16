@@ -15,6 +15,9 @@ from DSGRN.Blowup.FlowGrading import _flow_grading
 
 # Small fields include every plane so changing a slice is entirely local.
 _MAX_FIELD_CELLS = 4096
+_MAX_SLICE_CELLS = 4096
+_MAX_VOLUME_CELLS = 120_000
+_MAX_EXTRA_EDGES = 32_768
 
 
 def _validate(pg, i, level):
@@ -70,6 +73,52 @@ def _matrix(connection):
     return {"generators": generators, "edges": edges}
 
 
+def validate_slice(shape, axes, fixed):
+    if (len(axes) not in (2, 3) or len(set(axes)) != len(axes)
+            or any(type(a) is not int or a not in range(len(shape)) for a in axes)):
+        raise ValueError("Choose two or three distinct axes in the network.")
+    if len(fixed) != len(shape) or any(type(c) is not int or not 0 <= c < b for c, b in zip(fixed, shape)):
+        raise ValueError("Choose a valid nonfringe coordinate for each axis of this grid.")
+    if prod(shape[a] for a in axes) > _MAX_SLICE_CELLS:
+        raise ValueError("This slice exceeds the display budget. Select fewer axes.")
+
+
+def _volume(stg, grading):
+    """Encode the entire nonfringe field, or omit it if the sparse edge budget is exceeded."""
+    grid = stg.complex()
+    dim = grid.dimension()
+    # Top cells are contiguous in native ID order. Removing the fringe gives first-axis-fastest dense indices.
+    physical = sorted(x for x in grid(dim) if not grid.rightfringe(x))
+    flat = {x: i for i, x in enumerate(physical)}
+    bits = {0: 1 << (2 * dim)}
+    stride = 1
+    for k, padded in enumerate(grid.boxes()):
+        bits[-stride] = 1 << (2 * k)
+        bits[stride] = 1 << (2 * k + 1)
+        stride *= padded
+
+    grades, masks, extra = [], [], []
+    for i, x in enumerate(physical):
+        grades.append(grading.value(x))
+        mask = 0
+        for y in sorted(stg.digraph.adjacencies(x)):
+            if y not in flat:
+                continue
+            bit = bits.get(y - x)
+            if bit is None:
+                # Native transitions can move along several axes at once.
+                if len(extra) >= _MAX_EXTRA_EDGES:
+                    return None
+                extra.append([i, flat[y]])
+            else:
+                mask |= bit
+        masks.append(mask)
+    result = {"grades": grades, "masks": masks}
+    if extra:
+        result["extra"] = extra
+    return result
+
+
 def _field(stg, grading, morse, axes=None, fixed=None):
     grid = stg.complex()
     shape = [b - 1 for b in grid.boxes()]
@@ -84,11 +133,9 @@ def _field(stg, grading, morse, axes=None, fixed=None):
         fixed = grid.coordinates(anchor) if anchor is not None else [b // 2 for b in shape]
     else:
         sliced = dim > len(axes)
-        if any(not 0 <= c < b for c, b in zip(fixed, shape)):
-            raise ValueError("Slice coordinates must lie in the nonfringe grid")
+        validate_slice(shape, axes, fixed)
 
-    # Iterate the requested plane directly. The first axis varies fastest in
-    # PyCHomP. A plane is an induced subgraph, with no projected extra edges.
+    # PyCHomP varies the first axis fastest. Keep only edges induced by the selected plane or cube.
     ranges = [range(b) if not sliced or k in axes else (fixed[k],) for k, b in enumerate(shape)]
     cells = []
     top_shape = (1 << dim) - 1
@@ -109,7 +156,7 @@ def _field(stg, grading, morse, axes=None, fixed=None):
     }
 
 
-def compute_parameter(pg, i: int, level: int, prune: bool, products: list[str]) -> dict:
+def compute_parameter(pg, i: int, level: int, prune: bool, products: list[str], *, include_volume=True) -> dict:
     """Compute only the requested products, sharing transitions and grading.
 
     Morse graphs include a phase view. The matrix product requests genuine
@@ -139,28 +186,24 @@ def compute_parameter(pg, i: int, level: int, prune: bool, products: list[str]) 
     if "morse" in requested:
         result["morse"] = _morse(graph, grading)
     if requested & {"field", "morse"}:
-        result["field"] = _field(stg, grading, result.get("morse"))
+        field = _field(stg, grading, result.get("morse"))
+        if include_volume and field["sliced"] and prod(field["shape"]) <= _MAX_VOLUME_CELLS:
+            volume = _volume(stg, grading)
+            if volume is not None:
+                field["volume"] = volume
+        result["field"] = field
     return result
 
 
 def compute_slice(
     pg, i: int, level: int, axes: list[int], fixed: list[int], morse: dict | None = None
 ) -> dict:
-    """Get one plane of the original field without another homology reduction.
-
-    Provide two distinct axis indices and a coordinate vector of network
-    dimension. Coordinates along the selected axes vary over the entire plane.
-    Optional morse is the matching compute_parameter result's "morse" field.
-    """
+    """Get the induced plane or cube of the original field without another homology reduction."""
     i, level = index(i), index(level)
     _validate(pg, i, level)
-    dim = pg.dimension()
-    axes = [index(a) for a in axes]
-    fixed = [index(c) for c in fixed]
-    if len(axes) != 2 or len(set(axes)) != 2 or any(a not in range(dim) for a in axes):
-        raise ValueError("Choose two distinct axes in the network")
-    if len(fixed) != dim:
-        raise ValueError("Provide one slice coordinate per network axis")
+    net = pg.network()
+    shape = [2 * max(1, len(net.outputs(k))) + 3 for k in range(pg.dimension())]
+    validate_slice(shape, axes, fixed)
     stg = DSGRN.Blowup.CubicalBlowupGraph(pg.parameter(i), level=level, legacy=False)
     _, grading = _flow_grading(stg.complex(), stg.adjacencies())
     return _field(stg, grading, morse, axes, fixed)
