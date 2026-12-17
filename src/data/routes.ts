@@ -13,7 +13,7 @@ export const siteRoutes = [
   { href: "/research", navLabel: "Research", status: "public" },
   { href: "/teaching", navLabel: "Teaching", status: "public" },
   { href: "/software", navLabel: "Software", status: "public" },
-  { href: "/dsgrn", navLabel: "DSGRN Studio", status: "public" },
+  { href: "/dsgrn", status: "public" },
   { href: "/talks", navLabel: "Talks", status: "public" },
   { href: "/lean", navLabel: "Lean", status: "draft" },
 ] satisfies readonly SiteRoute[];

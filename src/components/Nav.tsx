@@ -18,13 +18,11 @@ export default function Nav() {
       <div className="wrap">
         <Link className="brand" href="/" aria-current={pathname === "/" ? "page" : undefined}>Bernardo Rivas</Link>
         <nav className="nav-links" aria-label="Primary">
-          {LINKS.map(({ href, label }) => {
-            // Vite handles Studio's entire document. Skip Next.js prefetch and client routing.
-            if (href === "/dsgrn" || href.endsWith(".pdf")) {
-              return <a key={href} href={href === "/dsgrn" ? "/dsgrn/" : href}>{label}</a>;
-            }
-            return <Link key={href} href={href} aria-current={navCurrent(pathname, href) ? "page" : undefined}>{label}</Link>;
-          })}
+          {LINKS.map(l =>
+            l.href.endsWith(".pdf")
+              ? <a key={l.href} href={l.href}>{l.label}</a>
+              : <Link key={l.href} href={l.href} aria-current={navCurrent(pathname, l.href) ? "page" : undefined}>{l.label}</Link>
+          )}
         </nav>
         <ThemeToggle />
       </div>

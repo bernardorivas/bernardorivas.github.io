@@ -29,7 +29,6 @@ describe("route visibility", () => {
       { label: "Research", href: "/research" },
       { label: "Teaching", href: "/teaching" },
       { label: "Software", href: "/software" },
-      { label: "DSGRN Studio", href: "/dsgrn" },
       { label: "Talks", href: "/talks" },
     ]);
     expect(publicSitemapPaths).toContain("/research");
